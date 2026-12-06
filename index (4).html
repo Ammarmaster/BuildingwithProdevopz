@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Launching Soon · Built with Prodevopz</title>
+<meta name="description" content="Something new is being built with Prodevopz. Launching soon.">
+<meta property="og:title" content="Launching Soon · Built with Prodevopz">
+<meta property="og:description" content="Something new is being built with Prodevopz. Launching soon.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23ffffff'/%3E%3Cstop offset='1' stop-color='%23d1d5db'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='32' y='43' font-family='monospace' font-size='30' font-weight='bold' text-anchor='middle' fill='%2305060a'%3EP%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#000; --fg:#eef1f8; --muted:#8b8f98; --line:rgba(255,255,255,.07);
+  --a:#7c5cff; --b:#00e5ff; --c:#ff3d81; --ok:#22ff88;
+  --mono:'JetBrains Mono',ui-monospace,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{min-height:100%}
+body{background:var(--bg);color:var(--fg);font-family:'Space Grotesk',system-ui,sans-serif;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+::selection{background:#fff;color:#000}
+
+/* ---------- background layers ---------- */
+#net{position:fixed;inset:0;z-index:0}
+.grid{position:fixed;inset:-60px;z-index:0;
+  background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+  background-size:60px 60px;
+  -webkit-mask-image:radial-gradient(ellipse at center,#000 20%,transparent 70%);
+          mask-image:radial-gradient(ellipse at center,#000 20%,transparent 70%);
+  animation:pan 18s linear infinite}
+@keyframes pan{to{transform:translate(60px,60px)}}
+.orb{position:fixed;border-radius:50%;filter:blur(100px);z-index:0;animation:float 16s ease-in-out infinite;pointer-events:none}
+.o1{width:520px;height:520px;background:var(--a);top:-160px;left:-140px;opacity:.5}
+.o2{width:460px;height:460px;background:var(--b);bottom:-180px;right:-120px;opacity:.35;animation-delay:-6s}
+.o3{width:320px;height:320px;background:var(--c);top:45%;left:60%;opacity:.22;animation-delay:-11s}
+@keyframes float{50%{transform:translate(50px,-40px) scale(1.12)}}
+.glow{position:fixed;left:0;top:0;width:600px;height:600px;border-radius:50%;
+  background:radial-gradient(circle,rgba(124,92,255,.16),transparent 60%);
+  pointer-events:none;z-index:1;transform:translate(-50%,-50%);will-change:transform}
+.scan{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.25;
+  background:repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 1px,transparent 1px 3px)}
+
+/* ---------- nav ---------- */
+nav{position:fixed;top:0;left:0;right:0;z-index:10;display:flex;justify-content:space-between;align-items:center;padding:18px clamp(16px,4vw,40px)}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;letter-spacing:-.02em;color:var(--fg);text-decoration:none}
+.mark{width:32px;height:32px;border-radius:9px;position:relative;display:grid;place-items:center;font-family:var(--mono);font-weight:600;color:#05060a;
+  background:#fff;box-shadow:0 0 20px rgba(255,255,255,.15)}
+.mark::after{display:none}
+@keyframes ring{0%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.5)}}
+.pill{font-family:var(--mono);font-size:11px;letter-spacing:.08em;color:var(--muted);border:1px solid var(--line);padding:7px 12px;border-radius:999px;display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.02)}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--ok);box-shadow:0 0 10px var(--ok);animation:pulse 1.4s infinite}
+@keyframes pulse{50%{opacity:.3}}
+
+/* ---------- hero ---------- */
+main{position:relative;z-index:2;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:110px 20px 40px;text-align:center}
+.badge{display:inline-flex;gap:10px;align-items:center;padding:8px 16px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.03);backdrop-filter:blur(10px);font-family:var(--mono);font-size:12px;color:var(--muted);margin-bottom:28px;animation:rise .8s both}
+.badge b{color:var(--fg);font-weight:600}
+h1{font-size:clamp(2.4rem,10vw,8rem);font-weight:700;line-height:.95;letter-spacing:-.045em;position:relative;word-break:break-word;max-width:1100px;animation:rise .8s .1s both}
+h1 .t{background:linear-gradient(180deg,#ffffff 30%,#9aa0ad 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+@keyframes shine{to{background-position:200% center}}
+.sub{font-size:clamp(1.05rem,2.4vw,1.35rem);color:#9ca3af;margin-top:24px;max-width:660px;line-height:1.5;animation:rise .8s .2s both}
+.sub .brand{color:#fff;font-weight:600}
+@keyframes rise{from{opacity:0;transform:translateY(24px);filter:blur(6px)}}
+
+/* ---------- terminal ---------- */
+.term{margin-top:44px;width:min(640px,100%);text-align:left;border-radius:16px;background:rgba(10,10,12,.82);border:1px solid var(--line);backdrop-filter:blur(14px);box-shadow:0 30px 80px -20px rgba(0,0,0,.9),0 0 0 1px rgba(255,255,255,.04);overflow:hidden;animation:rise .8s .4s both}
+.bar{display:flex;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:12px;color:var(--muted)}
+.bar i{width:11px;height:11px;border-radius:50%;display:inline-block}
+.bar i:nth-child(1){background:#ff5f57}.bar i:nth-child(2){background:#febc2e}.bar i:nth-child(3){background:#28c840}
+.bar span{margin-left:auto}
+.log{font-family:var(--mono);font-size:13px;line-height:1.75;padding:16px 18px 6px;height:196px;overflow:hidden;color:#c7cde0}
+.log .ok{color:#4ade80} .log .run{color:#93c5fd} .log .cmd{color:#fff} .log .dim{color:var(--muted)}
+.cursor{display:inline-block;width:8px;height:15px;background:#e5e7eb;vertical-align:-2px;animation:pulse 1s steps(1) infinite}
+.prog{padding:10px 18px 18px;font-family:var(--mono);font-size:12px;color:var(--muted);display:flex;align-items:center;gap:12px}
+.track{flex:1;height:6px;border-radius:9px;background:rgba(255,255,255,.06);overflow:hidden}
+.fill{height:100%;width:0;border-radius:9px;background:linear-gradient(90deg,#6b7280,#fff);transition:width .8s cubic-bezier(.2,.8,.2,1)}
+
+/* ---------- notify form ---------- */
+form{margin-top:40px;width:min(520px,100%);display:flex;gap:8px;padding:6px;border-radius:999px;background:rgba(255,255,255,.04);border:1px solid var(--line);backdrop-filter:blur(12px);animation:rise .8s .5s both;transition:border-color .3s,box-shadow .3s}
+form:focus-within{border-color:rgba(255,255,255,.35);box-shadow:0 0 0 4px rgba(255,255,255,.06)}
+input{flex:1;min-width:0;background:none;border:0;outline:0;color:var(--fg);font:inherit;font-size:15px;padding:0 18px}
+input::placeholder{color:#5d6478}
+button{border:0;cursor:pointer;font:inherit;font-weight:700;font-size:15px;color:#05060a;padding:13px 22px;border-radius:999px;white-space:nowrap;
+  background:#fff;transition:transform .2s,background .3s,box-shadow .3s}
+button:hover{background:#e5e7eb;transform:translateY(-1px);box-shadow:0 10px 30px -10px rgba(255,255,255,.4)}
+button:active{transform:scale(.97)}
+.msg{margin-top:14px;font-family:var(--mono);font-size:13px;color:var(--muted);min-height:20px}
+.msg.good{color:var(--ok)}
+
+/* ---------- footer ---------- */
+footer{position:relative;z-index:2;text-align:center;padding:28px 20px 34px;font-family:var(--mono);font-size:12px;color:var(--muted)}
+footer a{color:var(--fg);text-decoration:none;border-bottom:1px dashed rgba(255,255,255,.3)}
+footer a:hover{color:var(--b);border-color:var(--b)}
+.built{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.02);margin-bottom:14px}
+.built .mark{width:20px;height:20px;border-radius:6px;font-size:11px}
+.built .mark::after{display:none}
+
+@media (max-width:560px){
+  .pill .txt{display:none}
+  .log{font-size:11.5px;height:180px}
+  form{flex-direction:column;border-radius:20px}
+  input{padding:12px 14px}
+  button{width:100%}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+
+<canvas id="net"></canvas>
+
+<nav>
+  <a class="logo" id="brandLink" href="#"><span class="mark">P</span>Prodevopz</a>
+  <div class="pill"><span class="dot"></span><span class="txt">BUILD IN PROGRESS</span></div>
+</nav>
+
+<main>
+  <div class="badge"><span class="dot"></span>Built with <b>Prodevopz</b> · launching soon</div>
+
+  <h1 id="title" data-text="yourproject.com"><span class="t" id="titleText">yourproject.com</span></h1>
+
+  <p class="sub" id="tagline">Something big is being built here with <span class="brand">Prodevopz</span>.<br>The code is shipping. The servers are warming up. Be the first to know.</p>
+
+
+  <div class="term">
+    <div class="bar"><i></i><i></i><i></i><span id="termTitle">prodevopz ~ deploy</span></div>
+    <div class="log" id="log"></div>
+    <div class="prog"><div class="track"><div class="fill" id="fill"></div></div><span id="pct">0%</span></div>
+  </div>
+
+  <form id="form" novalidate>
+    <input type="email" id="email" placeholder="you@email.com" autocomplete="email" required>
+    <button type="submit">Notify me →</button>
+  </form>
+  <div class="msg" id="msg"></div>
+</main>
+
+<footer>
+  <div class="built"><span class="mark">P</span>Powered by&nbsp;<a id="footLink" href="#">Prodevopz</a></div>
+  <div>© <span id="yr"></span> <span id="footName"></span> · All systems building.</div>
+</footer>
+
+<script>
+/* =========================================================
+   EDIT THESE SETTINGS — this is the only part you need to touch
+   ========================================================= */
+const CONFIG = {
+  // Leave empty "" to automatically show the website's own domain name
+  // (so the same page works on every client domain). Or type a name.
+  projectName: "",
+
+  // Your Prodevopz website link (used for the logo & footer)
+  prodevopzUrl: "https://prodevopz.com",
+
+  // Optional: paste a Formspree form link here to receive signup emails.
+  // Leave "" and signups are only saved in the visitor's browser.
+  formEndpoint: ""
+};
+/* ========================================================= */
+
+const $ = id => document.getElementById(id);
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---- name / domain ---- */
+let host = location.hostname.replace(/^www\./, '');
+if (!host || host === 'localhost' || /^\d+\.\d+\.\d+\.\d+$/.test(host) || host.endsWith('.vercel.app') || host.endsWith('github.io')) host = '';
+const NAME = CONFIG.projectName || host || 'yourproject.com';
+document.title = NAME + ' · Launching Soon · Built with Prodevopz';
+$('title').dataset.text = NAME;
+$('footName').textContent = NAME;
+$('yr').textContent = new Date().getFullYear();
+$('termTitle').textContent = 'prodevopz ~ ' + NAME;
+['brandLink', 'footLink'].forEach(id => { $(id).href = CONFIG.prodevopzUrl; $(id).target = '_blank'; $(id).rel = 'noopener'; });
+
+/* ---- scramble-in title ---- */
+(function scramble(el, text) {
+  if (reduce) { el.textContent = text; return; }
+  const chars = '!<>-_\\/[]{}=+*^?#01ABCDEFXYZ';
+  let frame = 0;
+  const total = 40;
+  (function tick() {
+    let out = '';
+    for (let i = 0; i < text.length; i++) {
+      const settle = (i / text.length) * total * 0.7 + 8;
+      out += frame >= settle || text[i] === ' ' ? text[i] : chars[(Math.random() * chars.length) | 0];
+    }
+    el.textContent = out;
+    if (frame++ < total + 10) requestAnimationFrame(tick); else el.textContent = text;
+  })();
+})($('titleText'), NAME);
+
+/* ---- fake build pipeline ---- */
+const steps = [
+  ['cmd', '$ prodevopz deploy ' + NAME, 0],
+  ['ok',  '✓ repository connected', 8],
+  ['run', '→ installing dependencies...', 18],
+  ['ok',  '✓ 1,284 packages installed', 30],
+  ['run', '→ running test suite...', 42],
+  ['ok',  '✓ 312 tests passed · 0 failed', 55],
+  ['run', '→ optimizing assets & bundling...', 66],
+  ['ok',  '✓ SSL certificate issued for ' + NAME, 76],
+  ['run', '→ provisioning global edge network...', 86],
+  ['dim', '… awaiting launch signal', 92]
+];
+const log = $('log');
+let si = 0;
+function nextStep() {
+  if (si >= steps.length) {
+    const c = document.createElement('div');
+    c.innerHTML = '<span class="cmd">$</span> <span class="cursor"></span>';
+    log.appendChild(c);
+    return;
+  }
+  const [cls, text, pct] = steps[si++];
+  const line = document.createElement('div');
+  line.className = cls;
+  log.appendChild(line);
+  let i = 0;
+  (function type() {
+    line.textContent = text.slice(0, ++i);
+    while (log.scrollHeight > log.clientHeight && log.children.length > 1) log.removeChild(log.firstChild);
+    if (i < text.length) setTimeout(type, reduce ? 0 : 14 + Math.random() * 22);
+    else {
+      $('fill').style.width = pct + '%';
+      $('pct').textContent = pct + '%';
+      setTimeout(nextStep, reduce ? 50 : 500 + Math.random() * 700);
+    }
+  })();
+}
+setTimeout(nextStep, 900);
+
+/* ---- notify form ---- */
+$('form').addEventListener('submit', async e => {
+  e.preventDefault();
+  const email = $('email').value.trim();
+  const msg = $('msg');
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    msg.className = 'msg'; msg.textContent = '✗ please enter a valid email';
+    return;
+  }
+  msg.className = 'msg'; msg.textContent = '→ adding you to the launch list...';
+  try {
+    if (CONFIG.formEndpoint) {
+      const r = await fetch(CONFIG.formEndpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify({ email, project: NAME })
+      });
+      if (!r.ok) throw new Error();
+    } else {
+      try { localStorage.setItem('prodevopz_notify', email); } catch (_) {}
+    }
+    msg.className = 'msg good';
+    msg.textContent = '✓ you\'re on the list. we\'ll ping you at launch.';
+    $('email').value = '';
+    burst();
+  } catch (_) {
+    msg.className = 'msg'; msg.textContent = '✗ something went wrong, try again';
+  }
+});
+
+/* ---- starfield with trails ---- */
+const cv = $('net'), ctx = cv.getContext('2d');
+let W, H, CX, CY, stars = [], sparks = [];
+let mx = 0, my = 0, tx = 0, ty = 0;           // mouse steering
+const SPEED = 0.0035;                          // star speed (bigger = faster)
+function makeStar(fresh) {
+  return { x: (Math.random() * 2 - 1) * W, y: (Math.random() * 2 - 1) * H,
+           z: fresh ? Math.random() : 1, pz: null,
+           tint: Math.random() < .12 ? (Math.random() < .5 ? '170,200,255' : '255,220,190') : '255,255,255' };
+}
+function resize() {
+  const dpr = Math.min(devicePixelRatio || 1, 2);
+  W = innerWidth; H = innerHeight; CX = W / 2; CY = H / 2;
+  cv.width = W * dpr; cv.height = H * dpr;
+  cv.style.width = W + 'px'; cv.style.height = H + 'px';
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, H);
+  const n = Math.min(700, Math.floor(W * H / 3200));
+  stars = Array.from({ length: n }, () => makeStar(true));
+}
+function project(st, z) {
+  return [CX + (st.x / z) * 0.5 + mx * (1 - z) * 60, CY + (st.y / z) * 0.5 + my * (1 - z) * 60];
+}
+function draw() {
+  // fade previous frame a little -> leaves soft trails
+  ctx.fillStyle = 'rgba(0,0,0,0.28)';
+  ctx.fillRect(0, 0, W, H);
+  mx += (tx - mx) * .05; my += (ty - my) * .05;
+  ctx.lineCap = 'round';
+  for (const st of stars) {
+    st.pz = st.z;
+    st.z -= SPEED * (0.6 + (1 - st.z));
+    if (st.z <= 0.02) { Object.assign(st, makeStar(false)); continue; }
+    const [x, y] = project(st, st.z);
+    const [px, py] = project(st, st.pz + SPEED * 6); // longer streak
+    if (x < -50 || x > W + 50 || y < -50 || y > H + 50) { Object.assign(st, makeStar(false)); continue; }
+    const b = Math.min(1, (1 - st.z) * 1.4);
+    const w = Math.max(.4, (1 - st.z) * 2.6);
+    const g = ctx.createLinearGradient(px, py, x, y);
+    g.addColorStop(0, `rgba(${st.tint},0)`);
+    g.addColorStop(1, `rgba(${st.tint},${b})`);
+    ctx.strokeStyle = g; ctx.lineWidth = w;
+    ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(x, y); ctx.stroke();
+    if (b > .5) { ctx.fillStyle = `rgba(${st.tint},${b})`; ctx.beginPath(); ctx.arc(x, y, w * .6, 0, 7); ctx.fill(); }
+  }
+  // signup confetti
+  sparks = sparks.filter(s => s.life > 0);
+  for (const s of sparks) {
+    s.x += s.vx; s.y += s.vy; s.vy += .12; s.vx *= .98; s.life -= .016;
+    ctx.globalAlpha = Math.max(0, s.life); ctx.fillStyle = s.c; ctx.fillRect(s.x, s.y, 3, 3);
+  }
+  ctx.globalAlpha = 1;
+  requestAnimationFrame(draw);
+}
+function burst() {
+  const r = $('form').getBoundingClientRect();
+  const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+  for (let i = 0; i < 70; i++) {
+    const a = Math.random() * Math.PI * 2, sp = Math.random() * 6 + 2;
+    sparks.push({ x: cx, y: cy, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, life: 1,
+      c: ['#ffffff', '#d1d5db', '#9ca3af', '#4ade80'][i % 4] });
+  }
+}
+addEventListener('resize', resize);
+addEventListener('pointermove', e => { tx = (e.clientX / W - .5) * -2; ty = (e.clientY / H - .5) * -2; });
+resize();
+if (reduce) {               // calm, still stars for reduced-motion users
+  for (const st of stars) { const [x, y] = project(st, st.z); ctx.fillStyle = `rgba(255,255,255,${1 - st.z})`; ctx.fillRect(x, y, 1.5, 1.5); }
+} else draw();
+</script>
+</body>
+</html>
